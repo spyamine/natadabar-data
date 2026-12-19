@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 DBS = ROOT / "work" / "dbs"
 RELEASE_TAG = "library-v1"
+# A corrected book gets a new file name: apps holding the older catalog can still download and verify the older file.
+ASSET_REVISION = {"nazm_al_durar_biqai": 2}
 
 _DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭـ]")
 
@@ -170,7 +172,8 @@ def finalize(conn: sqlite3.Connection, path: Path) -> dict:
     comp = zlib.compressobj(9, zlib.DEFLATED, -15)  # raw deflate, as TafsirDownloadService expects
     data = comp.compress(raw) + comp.flush()
     DIST.mkdir(exist_ok=True)
-    out = DIST / (path.name + ".deflate")
+    rev = ASSET_REVISION.get(path.stem)
+    out = DIST / f"{path.stem}{f'-v{rev}' if rev else ''}.db.deflate"
     out.write_bytes(data)
     return {
         "file": out.name, "db_bytes": len(raw), "deflate_bytes": len(data),

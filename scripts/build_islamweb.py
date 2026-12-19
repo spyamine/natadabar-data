@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from common import DBS, ROOT, create_db, finalize, normalize, split_big_sections, update_manifest
-from tafsir_index import build_index
+from tafsir_index import build_index, tail_pages
 
 MIN_INDEX_COVERAGE = 3500  # of 6,236 ayahs
 SRC = Path.home() / "Developer" / "islamweb-scraper" / "output"
@@ -59,6 +59,16 @@ def open_source(name):
         c.close()
     mem.commit()
     return mem
+
+
+def move_to_previous_section(conn, entry_ids):
+    """Refile the last ayahs of a surah that the site's table of contents puts in the next chapter. Ids stay the same."""
+    for eid in sorted(entry_ids):
+        conn.execute("UPDATE entries SET section_id = (SELECT p.id FROM sections p JOIN sections s ON s.id = entries.section_id "
+                     "WHERE p.ordinal = s.ordinal - 1) WHERE id = ?", (eid,))
+    if entry_ids:
+        rows = conn.execute("SELECT id, ROW_NUMBER() OVER (PARTITION BY section_id ORDER BY id) FROM entries").fetchall()
+        conn.executemany("UPDATE entries SET seq = ? WHERE id = ?", [(seq, eid) for eid, seq in rows])
 
 
 def build(bk_no, book):
@@ -110,7 +120,9 @@ def build(bk_no, book):
             refs_by_entry.setdefault(eid, []).append((s, a))
     index_stats = None
     if book["category"] == "tafsir":
-        pages = [(nid, title, first, refs_by_entry.get(eid, [])) for nid, title, first, eid in page_rows]
+        texts = dict(conn.execute("SELECT id, text_clean FROM entries"))
+        pages = [(nid, title, first, refs_by_entry.get(eid, []), texts[nid]) for nid, title, first, eid in page_rows]
+        move_to_previous_section(conn, tail_pages(pages))
         index_stats = build_index(pages, conn)
         print("  ayah index:", index_stats)
         if index_stats["ayahs_covered"] < MIN_INDEX_COVERAGE:
