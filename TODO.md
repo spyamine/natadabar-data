@@ -81,3 +81,7 @@ iOS side: `~/Developer/naTadabar-ios/naTadabar/naTadabar/{Core,Features}/Library
 - Published 0505ghazali_bidayathidaya-tashkil-v1: 77 entries; original fields/IDs unchanged; all 345 protected spans remain verbatim, including 89 explicit parenthesized passages. Downloaded release asset verified against both checksums.
 - Four generated books are available; 139 downloadable books remain, including 21 Ghazali books. Next in the original list is Jawahir al-Quran. Await clarification about all remaining Ghazali books versus one-at-a-time scope; no further batch is queued.
 - Quality follow-up: sample automatic vowel choices can still be wrong (including common terms). The automatic-generation notice and unreviewed status remain essential; benchmark/review before making linguistic accuracy claims.
+
+## Stray characters in the books (2026-12-23)
+
+- First cleaning pass done; what remains, book by book: `BOOK-CLEANUP.md`.

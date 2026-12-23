@@ -14,6 +14,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from clean_marks import clean_marks
 from common import DBS, ROOT, create_db, finalize, normalize, update_manifest
 
 TARGET = 1400
@@ -316,7 +317,9 @@ def build(book, rows_cat):
         nonlocal buf, seq
         if not buf:
             return
-        txt = " ".join(buf)
+        txt = clean_marks(" ".join(buf))
+        if buf_head[0]:
+            buf_head[0] = clean_marks(buf_head[0])
         seq += 1
         cur = conn.execute(
             "INSERT INTO entries(book_id,section_id,seq,part,page,headword,text_clean,text_vocalized) VALUES (1,?,?,?,?,?,?,?)",

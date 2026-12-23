@@ -11,7 +11,16 @@ DIST = ROOT / "dist"
 DBS = ROOT / "work" / "dbs"
 RELEASE_TAG = "library-v1"
 # A corrected book gets a new file name: apps holding the older catalog can still download and verify the older file.
-ASSET_REVISION = {"nazm_al_durar_biqai": 2}
+# The published revision is the one in the catalog; bump here to publish a rebuilt book under a new name.
+ASSET_REVISION = {}
+
+
+def asset_revision(slug: str) -> int:
+    if slug in ASSET_REVISION:
+        return ASSET_REVISION[slug]
+    published = json.loads((ROOT / "catalog/manifest.json").read_text()).get(slug, {}).get("file", "")
+    m = re.search(r"-v(\d+)\.db\.deflate$", published)
+    return int(m[1]) if m else 0
 
 _DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭـ]")
 
@@ -172,7 +181,7 @@ def finalize(conn: sqlite3.Connection, path: Path) -> dict:
     comp = zlib.compressobj(9, zlib.DEFLATED, -15)  # raw deflate, as TafsirDownloadService expects
     data = comp.compress(raw) + comp.flush()
     DIST.mkdir(exist_ok=True)
-    rev = ASSET_REVISION.get(path.stem)
+    rev = asset_revision(path.stem)
     out = DIST / f"{path.stem}{f'-v{rev}' if rev else ''}.db.deflate"
     out.write_bytes(data)
     return {
