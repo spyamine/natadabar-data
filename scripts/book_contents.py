@@ -10,6 +10,7 @@ an entry. Sections and entries keep their ids, because apps store them; apps tha
   brackets] are ours, not the book's. Mihakk al-Nazar also takes Ihyaa's text, typed instead of scanned; its sections and
   entries have new ids (10001+, 100001+), so an old quotation never opens another paragraph.
 - hadith: the abwab, whose titles open the entries of the source.
+- tafsir: surah, then the ayah each passage opens with (tafsir_contents.py), which also rebuilds `ayah_index`.
 Spacing: no letter changes (checked for each field), except the leaf marks and stray nuns that Ihyaa also removes (CUTS).
 Uploading is separate.
 """
@@ -25,6 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import clean_marks
+import tafsir_contents
 from common import DBS, DIST, RELEASE_TAG, ROOT, lead_of, normalize
 
 IHYAA = Path.home() / "Developer/ihyaa/web"
@@ -119,14 +121,21 @@ HADITH = SUNAN | {"al_mustadrak_hakim", "sahih_ibn_hibban", "sahih_ibn_khuzayma"
                   "0656ibncabdqawimundhiri_targhibwatarhib", "0510ibnmascudbaghawi_masabihsunna"}
 
 
+KITAB = re.compile(r"\W*(?:\d+ - )?(كتاب [^\d(]{3,60}?)\s*(?=\d|\(|باب\b|حدثنا|أخبرنا)")
+
+
 def hadith_contents(slug, conn):
+    """Read by id, the order of the book: the source files whole kitabs under its introduction, out of their place."""
     rows, last_kitab, last = [], None, None
     for title, eid, text in conn.execute(
-            "SELECT s.title, e.id, e.text_vocalized FROM entries e JOIN sections s ON s.id=e.section_id ORDER BY s.ordinal, e.seq"):
+            "SELECT s.title, e.id, e.text_vocalized FROM entries e JOIN sections s ON s.id=e.section_id ORDER BY e.id"):
         kitab = re.sub(r"^\d+ - ", "", title.split(" — ")[0]).strip()
         found = heads(slug, text)
         if slug == "riyad_al_salihin" and kitab.startswith("باب"):
             kitab = last_kitab  # its first babs stand before any kitab: the import has no title for them
+        if kitab == "المقدمة" and rows:
+            named = KITAB.match(text)
+            kitab = polish(named[1]) if named else last_kitab
         if kitab != last_kitab:
             rows.append((0, kitab, eid))
             last_kitab, last = kitab, None
@@ -186,6 +195,16 @@ def check(slug, rows, conn):
         depth = d
 
 
+TAFSIR = {b["id"] for b in json.loads((ROOT / "catalog/library.json").read_text())["books"] if b["group"] == "tafsir"}
+MIN_INDEX = 1500  # ayat; a book on fewer would mostly answer "nothing on this ayah"
+
+
+def content_of(conn, name):
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name=?", (name,)).fetchone():
+        return []
+    return conn.execute(f"SELECT * FROM {name} ORDER BY 1,2").fetchall()
+
+
 def edit(path, slug):
     """Rewrites the copy of a book at `path`. Returns its counts, or None if nothing changed."""
     conn = sqlite3.connect(path)
@@ -207,7 +226,11 @@ def edit(path, slug):
     conn.executemany(f"UPDATE entries SET {','.join(f + '=?' for f in fields)},lead=? WHERE id=?", changed)
     titles = [(shelf_clean.space(t), i) for i, t in conn.execute("SELECT id,title FROM sections") if shelf_clean.space(t) not in ("", t)]
     conn.executemany("UPDATE sections SET title=? WHERE id=?", titles)
-    rows = ghazali_contents(slug, conn) if slug.startswith(GHAZALI) else hadith_contents(slug, conn) if slug in HADITH else []
+    rows = ghazali_contents(slug, conn) if slug.startswith(GHAZALI) else hadith_contents(slug, conn) if slug in HADITH \
+        else tafsir_contents.contents(slug, conn) if slug in TAFSIR else []
+    ayat = tafsir_contents.index(slug, conn) if slug in TAFSIR else {}
+    ayat = [(*k, *v) for k, v in sorted(ayat.items())] if len(ayat) >= MIN_INDEX else []
+    before = content_of(conn, "contents"), content_of(conn, "ayah_index")
     conn.execute("DROP TABLE IF EXISTS contents")
     if rows:
         check(slug, rows, conn)
@@ -217,7 +240,13 @@ def edit(path, slug):
             del above[d:]
             conn.execute("INSERT INTO contents VALUES (?,?,?,?,?)", (n, above[-1] if above else None, d, title, eid))
             above.append(n)
-    if not (changed or titles or rows):
+    if slug in TAFSIR:
+        conn.execute("DROP TABLE IF EXISTS ayah_index")
+        if ayat:
+            conn.execute("CREATE TABLE ayah_index (surah INTEGER, ayah INTEGER, first_entry_id INTEGER, last_entry_id INTEGER, "
+                         "PRIMARY KEY (surah, ayah))")
+            conn.executemany("INSERT INTO ayah_index VALUES (?,?,?,?)", ayat)
+    if not (changed or titles or before != (content_of(conn, "contents"), content_of(conn, "ayah_index"))):
         conn.close()
         return None
     conn.execute("INSERT INTO entry_fts(entry_fts) VALUES('rebuild')")
@@ -226,7 +255,7 @@ def edit(path, slug):
     conn.execute("VACUUM")
     if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
         raise ValueError(f"{slug}: integrity")
-    out = {"changed": len(changed), "titles": len(titles), "contents": len(rows)}
+    out = {"changed": len(changed), "titles": len(titles), "contents": len(rows), "ayat": len(ayat)}
     for key, table in (("sections", "sections"), ("entries", "entries")):
         out[key] = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     out["chars"] = conn.execute("SELECT COALESCE(SUM(LENGTH(text_clean)),0) FROM entries").fetchone()[0]
@@ -255,6 +284,7 @@ def job(args):
             "download_url": f"https://github.com/spyamine/natadabar-data/releases/download/{RELEASE_TAG}/{file}"}
     if not machine:
         meta.update(file=file, **{k: n[k] for k in ("chars", "sections", "entries")})
+        meta["ayah_index"] = {"ayahs_covered": n["ayat"]} if n["ayat"] else None
     return slug, machine, n, meta, db, pack
 
 
@@ -293,7 +323,10 @@ def main():
             if n is None:
                 continue
             shutil.move(pack, DIST / pack.name)
-            (tashkil if machine else manifest)[slug].update(meta)
+            record = (tashkil if machine else manifest)[slug]
+            record.update(meta)
+            if not record.get("ayah_index", True):
+                del record["ayah_index"]
             if not machine:
                 shutil.move(db, DBS / f"{slug}.db")
         for slug, m in tashkil.items():

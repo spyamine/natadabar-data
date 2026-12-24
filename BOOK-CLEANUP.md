@@ -21,6 +21,14 @@ First pass: 23 December 2026. Tool: `scripts/clean_marks.py` (dry run by default
 - Mihakk al-Nazar: the scanned text is replaced by Ihyaa's typed one, with new ids (sections 10001+, entries 100001+).
 - To publish, in this order: upload the new `dist/*.deflate` and `manifest.json` to `library-v1`, check the URLs, then push `catalog/`.
 
+## Contents of the tafsirs, 24 December 2026 (`scripts/tafsir_contents.py`, run by `book_contents.py`)
+- 36 of the 38 tafsir and ahkam books: surah, twenty ayat, the ayah a passage opens with, then the author's own headings in long passages.
+  None for Ahkam al-Quran (al-Bayhaqi) and Tafsir Ibn Wahb: nothing finer than their sections.
+- `ayah_index` rebuilt in the same pass: on Ibn Ashur, the passage opens with the ayah asked for in 94% of cases (50% before); al-Razi 94%
+  (70%). New for al-Manar, Zahrat al-Tafasir, Ibn Abi Hatim and al-Jassas.
+- Entry ids are the order of the book. The source files some surahs and kitabs under its introduction (al-Bahr al-Muhit, al-Jassas,
+  Abu Dawud, al-Nasai, al-Mustadrak): contents follow the ids, so they are back in their place. Sections were not changed.
+
 ## To do (needs the printed text or a decision)
 Counts are occurrences in `text_vocalized`.
 
