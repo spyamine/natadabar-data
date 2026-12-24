@@ -58,6 +58,13 @@ DISPLAY = {"0505ghazali_" + book: display for display, books in {
              "maqasidfalasifa fadaih sirrcalamin micyarcilm mihakknazar",
     "reference": "mustasfa mankhul shifaghalil wasit",
 }.items() for book in books.split()}
+# The subject and the order of the books of al-Ghazali on the shelf, as in Ihyaa (shelf_books.grp, ordinal).
+SHELF = {"0505ghazali_" + book: shelf for shelf, books in {
+    "spiritual": "munqidh bidayathidaya mishkatanwar maqsadasna jawahirquran minhajcabidin mizancamal asnafmaghrurin kimiyasacada tibrmasbuk macarijquds",
+    "creed": "qawacidcaqaid iqtisad majmucatrasail tahafut maqasidfalasifa fadaih raddjamil sirrcalamin",
+    "fiqh": "micyarcilm mihakknazar mustasfa mankhul shifaghalil wasit",
+}.items() for book in books.split()}
+SHELF_ORDER = {book: i for i, book in enumerate(SHELF)}
 
 
 def main():
@@ -89,8 +96,9 @@ def main():
             "bytes": m["deflate_bytes"], "db_bytes": m["db_bytes"], "sha256_db": m["sha256_db"],
             "url": m["download_url"], "ayah_index": bool(m.get("ayah_index")), "license": b["license"].split(" (")[0], "ocr": bool(b.get("ocr")),
             **({"display": DISPLAY[bid]} if bid in DISPLAY else {}),
+            **({"shelf": SHELF[bid]} if bid in SHELF else {}),
         })
-    out.sort(key=lambda x: (x["group"], x["tier"], x["title"]))
+    out.sort(key=lambda x: (x["group"], SHELF_ORDER.get(x["id"], -1), x["tier"], x["title"]))
     (ROOT / "catalog" / "library.json").write_text(json.dumps({"version": 1, "books": out}, ensure_ascii=False, separators=(",", ":")))
     print(len(out), "books ->", (ROOT / "catalog" / "library.json").stat().st_size // 1024, "KB")
 
