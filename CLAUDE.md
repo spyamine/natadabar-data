@@ -13,6 +13,8 @@ entries  (id, book_id, section_id, seq, number, part, page, text_clean, text_voc
 entry_fts   FTS5 over entries.text_clean (content=entries)
 verse_references (id, entry_id, surah, ayah, ayah_end, start_offset, end_offset)   -- optional
 ```
+`contents (n, parent, depth, title, entry_id)` (optional, `scripts/book_contents.py`): the divisions finer than the sections, in reading order, each opening at an entry. A layer over the text: never renumber sections or entries for it. Al-Ghazali's come from Ihyaa's outlines ([brackets] = our words), the hadith abwab from the titles that open the entries. Apps show it as a folding tree and fall back to `sections`.
+
 `headword` is set only where the source format makes it certain (e.g. Mufradat al-Raghib, Lisan-style dictionaries); otherwise NULL.
 `lead` is always set: the first two normalized words of the entry. For dictionaries whose headword is simply the entry's first word, look up a tapped word with
 `WHERE headword = :w OR lead LIKE :w || '%'` (normalize `:w` with the same rules), then fall back to FTS.

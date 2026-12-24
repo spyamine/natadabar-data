@@ -6,15 +6,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "f415d59282bfb7d6d1bb7e3617766b3dbd213353372e4ec5c890b2ea7604dcbd",
+    "source_sha256": "0b1d7feb400d599f355396bf649f6985643c4b2017a310f5ef58cde8da2e2434",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 43,
-    "db_bytes": 569344,
-    "deflate_bytes": 142629,
-    "sha256_db": "65f247c0cb89c6f6d07bf656c96297dac07078704edbdc3ab84b1546b65614d4",
-    "sha256": "0ddc7eae9eeedbb5400a83ffae2ad85151692163275f7212f7f7e416c86696e8",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_munqidh-tashkil-v2.db.deflate"
+    "db_bytes": 573440,
+    "deflate_bytes": 143213,
+    "sha256_db": "12d344818f7f15b1ad9e6b5a6b841a713e257e900ed6ae26ee18e3e79c9c55aa",
+    "sha256": "575d665cc12fc83e10097ef86521b9ec424641e070626f468d3c2239fc0ec354",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_munqidh-tashkil-v3.db.deflate"
   },
   "0505ghazali_asnafmaghrurin": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -23,15 +23,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "21135ae91f4fc11b6806f918c91e3d302ba48374ab7fbca967adeaf0c24a618f",
+    "source_sha256": "69cbb15ca9ab3aa8364a9be9570435c9eef870ba12fc8b1186c028c9ee9f2dac",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 25,
-    "db_bytes": 376832,
-    "deflate_bytes": 87386,
-    "sha256_db": "3c6fb13e46ca670cdba80fac2f124ec05e560a84a98529904533bb0f63f9f262",
-    "sha256": "adac36fa4c7fe952950bf3aeb38b80cd84c9bafdb2a8869bf2dd5a72eed8bbd5",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_asnafmaghrurin-tashkil-v1.db.deflate"
+    "db_bytes": 385024,
+    "deflate_bytes": 84726,
+    "sha256_db": "14f34fe27b6436d4fef1d42d493f45f1cfd9869527bfe6a4fa4d6f485a45c652",
+    "sha256": "e4579b815e60aab41260d462d6ebc5f82437d8252ea5d96fb1810f62d065b7f2",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_asnafmaghrurin-tashkil-v2.db.deflate"
   },
   "0505ghazali_maqsadasna": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -40,15 +40,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "8d0cd95512b4e79e5659828df88c64b8019e19d7fea65f4ef55aba2327171b9e",
+    "source_sha256": "aa7f5c624ee101a12a588e4d674f925920e23b64789e2e0bf08248aa7a07fb14",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 158,
-    "db_bytes": 1548288,
-    "deflate_bytes": 367454,
-    "sha256_db": "1472a383e7c4d49f6af3a2237776bbe69a6da9c2baaa90752e79d52cef8abfdc",
-    "sha256": "9f320668fa0d89b83d8df152266a577785e0977f0e9587c531b8c2b68698e310",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_maqsadasna-tashkil-v2.db.deflate"
+    "db_bytes": 1556480,
+    "deflate_bytes": 369708,
+    "sha256_db": "4cd5bc4cc42751cdd59d50dbdee6d121cf8e4e3934e36c744beea7cb5e4ba345",
+    "sha256": "3bab9fc79bcfcfc08af63d3b7aa411f946bec34c47d8fbf95a7a9c9b40281837",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_maqsadasna-tashkil-v3.db.deflate"
   },
   "0505ghazali_bidayathidaya": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -57,15 +57,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "df7a07d3423b1ca7535aa5409122f336f909a0ce139e751de3be9c0150c405cf",
+    "source_sha256": "82be5fb578a5c3387e66f7360726c4d1cdd912a1c618908f718aa814a8159f6e",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 77,
-    "db_bytes": 700416,
-    "deflate_bytes": 176723,
-    "sha256_db": "024243a1e50281167c808fd26014ac6869aa25d6c8e88c13003e290ef904460b",
-    "sha256": "3247378c19dc4bb681f55817b408b9ec912e841c65ea8a5e0ae0ac1cdb34979f",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_bidayathidaya-tashkil-v1.db.deflate"
+    "db_bytes": 704512,
+    "deflate_bytes": 175390,
+    "sha256_db": "927ff4a9e6613e273319c4192c750d781b3d50470b065789c87b2d6add3c06d4",
+    "sha256": "fd3779111d534d1a4c65d01299602dd49d16887fad5ad3d3f9df35b168e56056",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_bidayathidaya-tashkil-v2.db.deflate"
   },
   "0505ghazali_kimiyasacada": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -74,15 +74,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "40c16672d0a043f005dd0f34f58aaba6f663eaa0306a156d6d5ecf65eb567c31",
+    "source_sha256": "997e1421eeff1003c645d2f6c388535c6f6bff3f4711ed3295a80fdd347594e5",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 24,
-    "db_bytes": 217088,
-    "deflate_bytes": 47319,
-    "sha256_db": "d60fd389d51ae4fe4704e8a7aee88f143eb0aa24ad671f5efc0113f4353a11ce",
-    "sha256": "ee2d45e97ada351c043fd24fbfa44c392ca327de15b1549b6bb598e6f833342a",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_kimiyasacada-tashkil-v1.db.deflate"
+    "db_bytes": 225280,
+    "deflate_bytes": 43157,
+    "sha256_db": "1d9f719b0184d428a3c7e0461b4bf39112243a674a67613345658d572ee99d3c",
+    "sha256": "e32c33d4a9dfb86edda09d6fbc1fd09639d81fbb8d8f4d34cef8c474c3d12bd8",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_kimiyasacada-tashkil-v2.db.deflate"
   },
   "0505ghazali_jawahirquran": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -91,15 +91,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "de4ab20dc9cec9c7d478b01b1ad23fb3e9419991be8d622481fa0987c19c809e",
+    "source_sha256": "6d04d1a7d67be6c4a36a864eb32056bb04bcc2780220e085dcc215926f538e06",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 112,
-    "db_bytes": 1208320,
-    "deflate_bytes": 255961,
-    "sha256_db": "eaebf43680921183257f0e2673c8281333a4c9c6e80742c075abc5282ed32906",
-    "sha256": "ffe531bd3fff0b162373d0d5fe95c1d2a96c7759989c73d9155c49fe143b61f0",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_jawahirquran-tashkil-v2.db.deflate"
+    "db_bytes": 1228800,
+    "deflate_bytes": 260427,
+    "sha256_db": "579cf447b7348f85ff8f43d858d31673b0442a8fb704cd16d6b53a66fd33d4ef",
+    "sha256": "4c6a7ce1fb59b51c5578f92aead1fd9c6d6b0700048b3e69c5e2d2861e206f1d",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_jawahirquran-tashkil-v3.db.deflate"
   },
   "0505ghazali_mishkatanwar": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -108,15 +108,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "36b865f6b15ef6171e299e204df341daa1e0753e1a3ce41d4e5937932d3486e9",
+    "source_sha256": "b97cad416134d80cd051cdeb25c2b2252d5ca4d7b59eaa509bcea140199c4552",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 46,
-    "db_bytes": 532480,
-    "deflate_bytes": 123201,
-    "sha256_db": "3352389fe6e0b7a49eb83411a2bff691bc7e32b0f5ca54d0a46b67b4c517288f",
-    "sha256": "e076e47823c5f9e83bdd559e69e96f34cc1ac46cb8ad4b22f01eafa5755fe2c0",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_mishkatanwar-tashkil-v2.db.deflate"
+    "db_bytes": 528384,
+    "deflate_bytes": 123705,
+    "sha256_db": "c17fbe158370f968a1f019724343d74157352a5a69c7de7668ca53a82e7eaa97",
+    "sha256": "051dda743e00a4a6894c20623df4f89e35996432e26835f84836f11d7cd5027e",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_mishkatanwar-tashkil-v3.db.deflate"
   },
   "0505ghazali_raddjamil": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -125,15 +125,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "fea1b6da20262caa368908bfbcaf9c824cb5e994f8b25d400e086dbd079333d4",
+    "source_sha256": "fe4e9151a31b4aad7752ea7c4ce16a1a28c7b5a1326040bf6de4fe6eee50b2a3",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 53,
-    "db_bytes": 634880,
-    "deflate_bytes": 146221,
-    "sha256_db": "8acfa8863c77a7ad47bd63ffe850bdb1c5dfd308e9180001e3fadf52f2ec5624",
-    "sha256": "890d1ced10241974d916b34ade5643bc04e3ef10e5cfa4d85dc55be10d8cfc83",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_raddjamil-tashkil-v1.db.deflate"
+    "db_bytes": 643072,
+    "deflate_bytes": 145885,
+    "sha256_db": "4cae1380ca0aa0eeb0fc7d14ba8edba47f1141b3cc87bf3af9730d339b27106f",
+    "sha256": "465f6ddf29ccc1a6eb9788212433d4c8f063010d3f3e7e9d30d5a86e256d1156",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_raddjamil-tashkil-v2.db.deflate"
   },
   "0505ghazali_qawacidcaqaid": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -142,15 +142,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "1183fecf05253f049b4a0d586f3610b6e1a6db553ff3dc7d2b9fcc611651edf2",
+    "source_sha256": "9a7968b701e78092e3ce3185038033606b4cc961c075b88b2d56b02958cbbd2f",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 106,
-    "db_bytes": 901120,
-    "deflate_bytes": 216413,
-    "sha256_db": "b062781e4b11bbbf1a46840d4d141af0fe08e1750e5bee80aa11c2ebc4c1b0f0",
-    "sha256": "3809de0c5939939bd68b9fc3b94ab84b7db3076db0f44842759bbcdea9d6c8bc",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_qawacidcaqaid-tashkil-v2.db.deflate"
+    "db_bytes": 917504,
+    "deflate_bytes": 218765,
+    "sha256_db": "049d936595efe1852fa955c40a2b51fc821ecb274c33fcb94323149a89568aa3",
+    "sha256": "b57e754d61cfd7a47ba15f8fd3c3a4c3e491afc449432dbfe5cdc4397434dec1",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_qawacidcaqaid-tashkil-v3.db.deflate"
   },
   "0505ghazali_sirrcalamin": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -159,15 +159,15 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "0753e5103066c8f230055f1c6284d764b0b7a563d26c87c2d71ec77dd72ce525",
+    "source_sha256": "3b1d0c5e922100e7ea569f40ac28eb4e455fb605d2707fbc1042335ee595f5fb",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 85,
     "db_bytes": 1130496,
-    "deflate_bytes": 307127,
-    "sha256_db": "17dad8f269f322a6ec575ae225d287c41ef088da57c2017ac591a349845bd1cd",
-    "sha256": "d044e8b442da6a7f971b84cc59b4f12aadeb4eb0fdb92644d4d1dfe5a6ad58eb",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_sirrcalamin-tashkil-v2.db.deflate"
+    "deflate_bytes": 307787,
+    "sha256_db": "f94c9ee474d6e39715b23a8021ac08e16efdcb35a47d51f8d43acccb636e1e5d",
+    "sha256": "3be7ca12e6575483b46165be026a2324e8dc96fae76235fe99fb9798630406cf",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_sirrcalamin-tashkil-v3.db.deflate"
   },
   "0505ghazali_tibrmasbuk": {
     "model": "CATT encoder-decoder v2 ONNX",
@@ -176,14 +176,14 @@
       "decoder.onnx": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240",
       "encoder.onnx": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
     },
-    "source_sha256": "c3a594c92292f262e34804af712c07efba13f4142759491f74c31b763856826e",
+    "source_sha256": "329f14a76fd2a4c046ed04e7896a8c3dd459104e84fc681fdbae6a16a725be9d",
     "notice": "التشكيل آليّ وقد يتضمّن أخطاء.",
     "reviewed": false,
     "entries": 116,
-    "db_bytes": 1425408,
-    "deflate_bytes": 366687,
-    "sha256_db": "1829659bd244ddde96ccc4da83837f51a196f99d9e2a8e612e80f65cbb5c381b",
-    "sha256": "98bf154b32726995be00b061f9741ab5b4f34e0bc733d87bd4f5a8023ec98ba0",
-    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_tibrmasbuk-tashkil-v2.db.deflate"
+    "db_bytes": 1433600,
+    "deflate_bytes": 367909,
+    "sha256_db": "8c96dd1eddb4ea29e630b325a43c9d957d6d145f3c5727e83bc400511d0466a0",
+    "sha256": "f1e9ed5eccb9aac11ad5a4a66e9c5ba53f6cce111bd285358f6186e3ada35c90",
+    "download_url": "https://github.com/spyamine/natadabar-data/releases/download/library-v1/0505ghazali_tibrmasbuk-tashkil-v3.db.deflate"
   }
 }

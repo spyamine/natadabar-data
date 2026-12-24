@@ -13,6 +13,14 @@ First pass: 23 December 2026. Tool: `scripts/clean_marks.py` (dry run by default
 - al-Wasit: headings were wrapped in `&`. The shared book has none; Ihyaa's library importer still reads them from the
   original edition to show headings in bold.
 
+## Contents and spacing, 24 December 2026 (`scripts/book_contents.py`)
+- 37 books have a `contents` table (25 al-Ghazali, 12 hadith; 27,300 divisions). None for Bulugh al-Maram and Musnad Ahmad (the source
+  has no abwab titles); al-Adab al-Mufrad and al-Arbaun already have a section per bab.
+- Spaces before punctuation and inside brackets removed in 140 books. Letters unchanged, except stray nuns (Bidayat al-Hidaya)
+  and manuscript leaf marks (Shifa al-Ghalil).
+- Mihakk al-Nazar: the scanned text is replaced by Ihyaa's typed one, with new ids (sections 10001+, entries 100001+).
+- To publish, in this order: upload the new `dist/*.deflate` and `manifest.json` to `library-v1`, check the URLs, then push `catalog/`.
+
 ## To do (needs the printed text or a decision)
 Counts are occurrences in `text_vocalized`.
 
@@ -22,7 +30,6 @@ Counts are occurrences in `text_vocalized`.
 | al-Sihah (al-Jawhari) | about 6,500 bare numbers such as `(3)` | same |
 | Taj al-Arus | about 1,600 empty `( )` or `[ ]` | the root letters are missing in the source |
 | Minhaj al-Abidin | OCR: misread words, `ݣ` (5), wrong letters inside verses | needs a better edition; verses are affected |
-| Mihakk al-Nazar | OCR: misread words, the editor's table of contents and dotted lines | needs a better edition |
 | Diwan al-Adab (al-Farabi) | typing noise in Latin letters (`d: sprji`) in about 5 entries | restore from print |
 | Qamus Arabi-Farsi | `=…-` around headwords | a structure of the source; could become real headwords |
 | Tafsir Ibn Atiyya, al-Kashshaf | long dotted lines (235 and 134) | some mark omitted text |
