@@ -48,6 +48,16 @@ ISLAMWEB.update({
     1098: ("تفسير سفيان الثوري", "سفيان الثوري", 161, "tafsir"), 1075: ("تفسير ابن المنذر", "ابن المنذر", 319, "tafsir"),
 })
 GHAZALI_AR = "أبو حامد الغزالي"
+# How the contents of a book are laid out, as in Ihyaa (shelf_books.display). A book that is not here has the plain folding tree.
+# collection: each treatise has its own page. items: everything is unfolded. The three others only number their rows.
+DISPLAY = {"0505ghazali_" + book: display for display, books in {
+    "collection": "majmucatrasail",
+    "items": "maqsadasna tahafut",
+    "continuous": "munqidh asnafmaghrurin kimiyasacada raddjamil",
+    "parts": "bidayathidaya mishkatanwar jawahirquran minhajcabidin mizancamal tibrmasbuk macarijquds qawacidcaqaid iqtisad "
+             "maqasidfalasifa fadaih sirrcalamin micyarcilm mihakknazar",
+    "reference": "mustasfa mankhul shifaghalil wasit",
+}.items() for book in books.split()}
 
 
 def main():
@@ -78,6 +88,7 @@ def main():
             "tier": b["tier"], "sections": m["sections"], "entries": m["entries"],
             "bytes": m["deflate_bytes"], "db_bytes": m["db_bytes"], "sha256_db": m["sha256_db"],
             "url": m["download_url"], "ayah_index": bool(m.get("ayah_index")), "license": b["license"].split(" (")[0], "ocr": bool(b.get("ocr")),
+            **({"display": DISPLAY[bid]} if bid in DISPLAY else {}),
         })
     out.sort(key=lambda x: (x["group"], x["tier"], x["title"]))
     (ROOT / "catalog" / "library.json").write_text(json.dumps({"version": 1, "books": out}, ensure_ascii=False, separators=(",", ":")))
